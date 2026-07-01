@@ -1,4 +1,4 @@
-@import url('../../../node_modules/modern-normalize/modern-normalize.css');
+@import url('modern-normalize/modern-normalize.css');
 
 /*
   The @supports rule is used to check if the browser supports the 'font-variation-settings' CSS property.
@@ -6,27 +6,22 @@
   In this case, if the browser supports 'font-variation-settings', we set the font-family to 'Inter var', which is the variable font version of Inter.
   Variable fonts allow for more flexibility in styling and can provide a wider range of font variations.
 */
-@supports (font-variation-settings: normal) {
-  :root {
-    font-family: 'Inter var', sans-serif;
-  }
-}
-
 /*
   The :root pseudo-class represents the root element of the document tree.
   It is used to define global CSS variables that can be used throughout the stylesheet.
 */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /*
-    Set the default font-family to 'Inter', with fallback to sans-serif.
-    This ensures that the Inter font is used if available, otherwise, the browser's default sans-serif font will be used.
+    AirAsia build: use the Inter font loaded by the host Next.js app via
+    next/font (exposed as --font-inter), falling back to system fonts.
+    Figtree (--font-figtree) is available for display/heading use.
   */
-  font-family: Inter, sans-serif;
+  font-family: var(--font-inter), Inter, -apple-system, sans-serif;
 
   /* Font */
-  --asc-text-global-font-family: inter, -apple-system, blinkmacsystemfont, arial, sans-serif;
+  --asc-text-global-font-family: var(--font-inter), inter, -apple-system, blinkmacsystemfont, arial, sans-serif;
   --asc-text-global-font-style: normal;
 
   /* Font Sizes */
@@ -96,6 +91,10 @@
 
 /* vaul */
 .asc-uikit {
+  /* Fill the host container so the Application (height:100%) gets a real height
+     to resolve against — otherwise the UIKit collapses to content height. */
+  height: 100%;
+
   [vaul-drawer][vaul-drawer-direction='bottom']::after {
     height: unset;
   }

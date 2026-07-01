@@ -7,8 +7,40 @@
   background: var(--asc-color-background-shade1);
 }
 
+/* Three-column variant: left sidebar | feed | right AirAsia rail. */
+.layoutWithRight {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  overflow: hidden;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  background: var(--asc-color-background-shade1);
+}
+
 .layout__aside {
   width: 18rem;
+}
+
+.layout__rightAside {
+  width: 21rem;
+  height: 100%;
+  overflow-y: auto;
+  padding: 1.25rem 1.25rem 1.25rem 0;
+  scrollbar-width: none;
+}
+
+.layout__rightAside::-webkit-scrollbar {
+  display: none;
+}
+
+@media (width < 64em) {
+  .layoutWithRight {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .layout__rightAside {
+    display: none;
+  }
 }
 
 .layout__main {
@@ -26,7 +58,8 @@
 }
 
 @media (width < 48em) {
-  .layout {
+  .layout,
+  .layoutWithRight {
     grid-template-columns: 1fr;
     background: var(--asc-color-background-default);
   }

@@ -13,7 +13,7 @@ export function CommunitySideBarTitle({
   componentId = '*',
 }: CommunitySideBarTitleProps) {
   const elementId = 'community_sidebar_title';
-  const { accessibilityId, config, themeStyles, isExcluded, resolveText } = useAmityElement({
+  const { accessibilityId, themeStyles, isExcluded, resolveText } = useAmityElement({
     pageId,
     elementId,
     componentId,

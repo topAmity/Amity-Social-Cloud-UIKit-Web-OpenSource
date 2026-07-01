@@ -34,6 +34,7 @@ import { AllCategoriesPage } from '~/v4/social/pages/AllCategoriesPage';
 import { CommunitiesByCategoryPage } from '~/v4/social/pages/CommunitiesByCategoryPage';
 import { MainLayout } from '~/v4/social/layouts/Main';
 import { CommunitySideBar } from '~/v4/social/components/CommunitySideBar';
+import { CommunityRightBar } from '~/v4/social/components/CommunityRightBar';
 import { useResponsive } from '~/v4/core/hooks/useResponsive';
 import { UserRelationshipPage } from '~/v4/social/pages/UserRelationshipPage';
 import { UserPendingFollowRequestPage } from '~/v4/social/pages/UserPendingFollowRequestPage/UserPendingFollowRequestPage';
@@ -88,7 +89,10 @@ const Application = () => {
 
   return (
     <div className={styles.applicationContainer}>
-      <MainLayout aside={<CommunitySideBar />}>
+      <MainLayout
+        aside={<CommunitySideBar />}
+        rightAside={page.type === PageTypes.SocialHomePage ? <CommunityRightBar /> : undefined}
+      >
         {page.type === PageTypes.SocialHomePage && <SocialHomePage />}
         {page.type === PageTypes.SocialGlobalSearchPage && !isDesktop && <SocialGlobalSearchPage />}
         {page.type === PageTypes.PostDetailPage &&

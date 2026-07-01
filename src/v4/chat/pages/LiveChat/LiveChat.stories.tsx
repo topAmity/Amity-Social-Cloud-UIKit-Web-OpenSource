@@ -3,7 +3,7 @@ import useChannelsCollection from '~/chat/hooks/collections/useChannelsCollectio
 import ChatItem from '~/chat/components/ChatItem';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import Sheet from 'react-modal-sheet';
-import { LiveChat } from './';
+import { LiveChat } from '.';
 import styles from './LiveChat.module.css';
 
 export default {

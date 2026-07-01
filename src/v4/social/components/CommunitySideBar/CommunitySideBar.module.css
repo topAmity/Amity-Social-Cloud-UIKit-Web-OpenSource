@@ -1,7 +1,8 @@
 .communitySideBar {
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  /* Fits within the AirAsia layout (below the 64px host header). */
+  height: 100%;
   border-right: 1px solid var(--asc-color-base-shade4);
   background-color: var(--asc-color-background-default);
 }

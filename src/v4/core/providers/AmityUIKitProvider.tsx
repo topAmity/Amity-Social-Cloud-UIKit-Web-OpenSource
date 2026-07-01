@@ -409,7 +409,8 @@ const AmityUIKitProvider: React.FC<AmityUIKitProviderProps> = (props) => {
             </NotificationProvider>
           </StyledThemeProvider>
         </ThemeProvider>
-        <ReactQueryDevtools initialIsOpen={false} buttonPosition="bottom-left" />
+        {/* Devtools badge hidden for the AirAsia build */}
+        {false && <ReactQueryDevtools initialIsOpen={false} buttonPosition="bottom-left" />}
       </QueryClientProvider>
     </LocaleProvider>
   );

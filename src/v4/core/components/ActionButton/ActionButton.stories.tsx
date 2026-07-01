@@ -1,4 +1,4 @@
-import { ActionButton } from './';
+import { ActionButton } from '.';
 import React, { Fragment } from 'react';
 import { StoryObj, Meta } from '@storybook/react';
 import { ArrowRight } from '~/v4/icons/ArrowRight';

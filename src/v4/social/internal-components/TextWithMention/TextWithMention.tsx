@@ -498,7 +498,10 @@ export const TextWithMention = ({
   }, [seeMoreIsOpen]);
 
   return (
-    <Component testId={testId} className={clsx(styles.textWithMention__container, textClassName)}>
+    // Render as a <div>, not the default <p>: the truncated branch nests a
+    // <div>/<button> inside, which is invalid HTML inside a <p> and triggers a
+    // React hydration warning (surfaces on re-mount, e.g. revisiting a tab).
+    <Component as="div" testId={testId} className={clsx(styles.textWithMention__container, textClassName)}>
       {isExpanded ? (
         <>
           {renderText(editorState.root.children)}

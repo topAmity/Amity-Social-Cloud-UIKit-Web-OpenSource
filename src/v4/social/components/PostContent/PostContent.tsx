@@ -554,10 +554,17 @@ export const PostContent = ({
         </div>
 
         <div className={styles.postContent__content_and_reactions}>
-          <Button
-            variant="default"
+          {/* Use a div (role=button) rather than <button>: the post text can
+              contain its own "see more" <button>, and a button-in-button is
+              invalid HTML that triggers a React hydration warning. */}
+          <div
+            role="button"
+            tabIndex={0}
             className={styles.postContent__content}
-            onPress={() => onClick?.()}
+            onClick={() => onClick?.()}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') onClick?.();
+            }}
             data-testid={`${pageId}/${componentId}/post-content-text-button`}
           >
             <TextContent
@@ -600,7 +607,7 @@ export const PostContent = ({
                 community={targetCommunity}
               />
             ) : null}
-          </Button>
+          </div>
           {canShowProductTags && (
             <ProductCarousel pageId={pageId} componentId={componentId} post={post} />
           )}

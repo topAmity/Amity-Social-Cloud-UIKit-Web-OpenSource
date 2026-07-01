@@ -1,5 +1,5 @@
 import React from 'react';
-import { MessageReactionPreview } from './';
+import { MessageReactionPreview } from '.';
 
 export default {
   title: 'V4/MessageReactionPreview',

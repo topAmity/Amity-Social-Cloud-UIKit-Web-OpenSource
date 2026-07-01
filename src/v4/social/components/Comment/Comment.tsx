@@ -486,12 +486,18 @@ export const Comment = ({
           />
           <div className={styles.postComment__details} data-testid="post-comment-details">
             <div className={styles.postComment__firstRow}>
-              <Button
+              {/* div (role=button) not <button>: it wraps the user <button>
+                  below, and button-in-button is invalid HTML (hydration warning). */}
+              <div
+                role="button"
+                tabIndex={0}
                 data-testid="post-comment-button-content"
-                variant="default"
                 className={styles.postComment__content}
                 data-has-reaction={reactionsCount > 0}
-                onPress={() => onClickUser(comment.creator?.userId ?? '')}
+                onClick={() => onClickUser(comment.creator?.userId ?? '')}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') onClickUser(comment.creator?.userId ?? '');
+                }}
               >
                 <Button
                   variant="default"
@@ -557,7 +563,7 @@ export const Comment = ({
                         });
                   }}
                 />
-              </Button>
+              </div>
 
               {isErrorState && (
                 <Popover
