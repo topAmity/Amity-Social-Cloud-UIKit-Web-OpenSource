@@ -31,6 +31,7 @@ export function SocialHomePage({ activeTab: initialActiveTab }: { activeTab?: Ho
 
   const [isShowCreatePostMenu, setIsShowCreatePostMenu] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const createPostMenuRef = useRef<HTMLDivElement>(null);
   const initialLoad = useRef(true);
 
   useEffect(() => {
@@ -55,17 +56,21 @@ export function SocialHomePage({ activeTab: initialActiveTab }: { activeTab?: Ho
   };
 
   useEffect(() => {
-    const handleClickOutside = () => {
-      if (isShowCreatePostMenu) {
-        setIsShowCreatePostMenu(false);
-      }
+    // Close the create-post menu only when the pointer-down is OUTSIDE the menu.
+    // The original handler closed on any `mousedown` with no target check, which
+    // on touch devices closed the menu before an item's tap could register
+    // (touchstart → mousedown → click), so menu items appeared to do nothing.
+    // Using `pointerdown` + a containment check covers mouse and touch alike.
+    const handleClickOutside = (event: PointerEvent) => {
+      if (!isShowCreatePostMenu) return;
+      if (createPostMenuRef.current?.contains(event.target as Node)) return;
+      setIsShowCreatePostMenu(false);
     };
 
     if (isShowCreatePostMenu) {
-      document.addEventListener('mousedown', handleClickOutside);
-    } else {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.addEventListener('pointerdown', handleClickOutside);
     }
+    return () => document.removeEventListener('pointerdown', handleClickOutside);
   }, [isShowCreatePostMenu]);
 
   const handleTabClick = useCallback(
@@ -141,7 +146,7 @@ export function SocialHomePage({ activeTab: initialActiveTab }: { activeTab?: Ho
       </NoInternetConnectionHoc>
 
       {isShowCreatePostMenu && (
-        <div className={styles.socialHomePage__createPostMenu}>
+        <div ref={createPostMenuRef} className={styles.socialHomePage__createPostMenu}>
           <CreatePostMenu pageId={pageId} />
         </div>
       )}
